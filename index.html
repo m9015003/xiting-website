@@ -9,9 +9,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&amp;family=Noto+Serif+TC:wght@400;600&amp;family=Cormorant+Garamond:wght@400;500&amp;display=swap">
 <style>
 html{scroll-behavior:smooth}
+@media (max-width:600px){h1{font-size:30px!important;text-wrap:balance}#belief p[style*='38px']{font-size:28px!important}#top,#about,#belief{padding-top:96px!important;padding-bottom:96px!important}}
+#contact-form input:focus,#contact-form textarea:focus{border-bottom-color:#F6F3EE!important;outline:none}
+#contact-form button:hover{background:#F6F3EE!important;color:#1F1E1C!important}
+#contact-form button[disabled]{opacity:.5;cursor:wait}
+
 body{margin:0;background:#F6F3EE}
 a{color:#1F1E1C;text-decoration:none}a:hover{color:#B5432F}
-@media (max-width:600px){h1{font-size:30px!important;text-wrap:balance}#belief p[style*='38px']{font-size:28px!important}#top,#about,#belief{padding-top:96px!important;padding-bottom:96px!important}}
 </style>
 </head>
 <body>
@@ -115,7 +119,25 @@ a{color:#1F1E1C;text-decoration:none}a:hover{color:#B5432F}
 <p style="margin: 0; padding: 18px 0; border-bottom: 1px solid #45423D; display: flex; gap: 32px; flex-wrap: wrap"><span style="width: 80px; color: rgb(184, 177, 166); font-size: 14px">Email</span><span>m9015003@gmail.com</span></p>
 <p style="margin: 0; padding: 18px 0; border-bottom: 1px solid #45423D; display: flex; gap: 32px; flex-wrap: wrap"><span style="width: 80px; color: rgb(184, 177, 166); font-size: 14px">LINE</span><span>mattchang1234</span></p>
 </div>
-<a href="mailto:m9015003@gmail.com" style="align-self: flex-start; min-height: 48px; padding: 0 40px; display: flex; align-items: center; border: 1px solid #F6F3EE; color: #F6F3EE; letter-spacing: 0.3em; font-size: 14px">寫信給我　→</a>
+<form id="contact-form" action="https://formspree.io/f/xoewdylb" method="POST" novalidate style="display: flex; flex-direction: column; gap: 28px; padding-top: 8px">
+<p style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 20px; letter-spacing: 0.1em; color: #F6F3EE">或直接留言給我們</p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: 0.2em; color: #B8B1A6">姓名／稱呼<input type="text" name="姓名" autocomplete="name" style="min-height: 44px; box-sizing: border-box; padding: 8px 0; background: transparent; border: 0; border-bottom: 1px solid #6B665E; border-radius: 0; color: #F6F3EE; font: inherit; font-size: 16px; letter-spacing: 0.04em; outline-offset: 4px"></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: 0.2em; color: #B8B1A6">Email<input type="email" name="email" autocomplete="email" style="min-height: 44px; box-sizing: border-box; padding: 8px 0; background: transparent; border: 0; border-bottom: 1px solid #6B665E; border-radius: 0; color: #F6F3EE; font: inherit; font-size: 16px; letter-spacing: 0.04em; outline-offset: 4px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: 0.2em; color: #B8B1A6">電話<input type="tel" name="電話" autocomplete="tel" style="min-height: 44px; box-sizing: border-box; padding: 8px 0; background: transparent; border: 0; border-bottom: 1px solid #6B665E; border-radius: 0; color: #F6F3EE; font: inherit; font-size: 16px; letter-spacing: 0.04em; outline-offset: 4px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: 0.2em; color: #B8B1A6">LINE ID<input type="text" name="LINE ID" style="min-height: 44px; box-sizing: border-box; padding: 8px 0; background: transparent; border: 0; border-bottom: 1px solid #6B665E; border-radius: 0; color: #F6F3EE; font: inherit; font-size: 16px; letter-spacing: 0.04em; outline-offset: 4px"></label>
+</div>
+<p style="margin: -12px 0 0; font-size: 12px; letter-spacing: 0.1em; color: #B8B1A6">Email、電話、LINE 請至少填寫一項，方便我們回覆您。</p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: 0.2em; color: #B8B1A6">訊息（必填）<textarea name="訊息" rows="5" required style="min-height: 44px; box-sizing: border-box; padding: 8px 0; background: transparent; border: 0; border-bottom: 1px solid #6B665E; border-radius: 0; color: #F6F3EE; font: inherit; font-size: 16px; letter-spacing: 0.04em; outline-offset: 4px; resize: vertical; line-height: 1.8"></textarea></label>
+<input type="hidden" name="_subject" value="曦霆思塾網站：新留言">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGu4WK36h08NnCPB" data-theme="dark" data-language="zh-tw"></div>
+<p id="form-status" role="status" style="margin: 0; min-height: 1.5em; font-size: 14px; color: #E07A62"></p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<button type="submit" style="min-height: 48px; padding: 0 40px; background: transparent; border: 1px solid #F6F3EE; color: #F6F3EE; letter-spacing: 0.3em; font: inherit; font-size: 14px; cursor: pointer">送出留言　→</button>
+<span style="font-size: 12px; color: #B8B1A6; letter-spacing: 0.05em">您填寫的資料僅用於回覆這次的詢問。</span>
+</div>
+</form>
 </div>
 </div>
 <div style="max-width: 1120px; margin: 0 auto; padding: 32px 6% 48px; border-top: 1px solid #45423D; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 12px; letter-spacing: 0.2em; color: #B8B1A6">
@@ -124,5 +146,31 @@ a{color:#1F1E1C;text-decoration:none}a:hover{color:#B5432F}
 </section>
 
 </div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+(function(){
+  var f=document.getElementById('contact-form'); if(!f) return;
+  var st=document.getElementById('form-status'), btn=f.querySelector('button[type=submit]');
+  function say(msg,ok){ st.textContent=msg; st.style.color=ok?'#A9C9A4':'#E07A62'; }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(n){var el=f.elements[n];return el?el.value.trim():'';};
+    if(!v('訊息')){ say('請填寫訊息內容。'); f.elements['訊息'].focus(); return; }
+    if(!v('email')&&!v('電話')&&!v('LINE ID')){ say('請至少留下一種聯絡方式：Email、電話或 LINE ID。'); f.elements['email'].focus(); return; }
+    if(v('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){ say('Email 格式好像不太對，請再確認一下。'); f.elements['email'].focus(); return; }
+    var tk=f.querySelector('[name="cf-turnstile-response"]');
+    if(!tk||!tk.value){ say('請稍候，正在進行防機器人驗證……'); return; }
+    btn.disabled=true; say('送出中……',true);
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){ return r.json().then(function(d){return {ok:r.ok,d:d};}); })
+      .then(function(x){
+        if(x.ok){ f.reset(); say('已收到您的留言，我們會盡快與您聯絡，謝謝！',true); }
+        else { say('送出失敗，請稍後再試，或直接寄信到 m9015003@gmail.com。'); }
+      })
+      .catch(function(){ say('網路連線有問題，請稍後再試，或直接寄信到 m9015003@gmail.com。'); })
+      .then(function(){ btn.disabled=false; if(window.turnstile) turnstile.reset(); });
+  });
+})();
+</script>
 </body>
 </html>
