@@ -167,7 +167,7 @@ a{color:#1F1E1C;text-decoration:none}a:hover{color:#B5432F}
       .then(function(r){ return r.json().then(function(d){return {ok:r.ok,d:d};}); })
       .then(function(x){
         if(x.ok){ f.reset(); say('已收到您的留言，我們會盡快與您聯絡，謝謝！',true); }
-        else { say('送出失敗，請稍後再試，或直接寄信到 m9015003@gmail.com。'); }
+        else { var d=x.d||{}, why=(d.errors&&d.errors.map(function(e){return (e.code?e.code+'：':'')+(e.message||'');}).join('；'))||d.error||''; console.warn('Formspree error',d); say('送出失敗，請稍後再試，或直接寄信到 m9015003@gmail.com。'+(why?'（原因：'+why+'）':'')); }
       })
       .catch(function(){ say('網路連線有問題，請稍後再試，或直接寄信到 m9015003@gmail.com。'); })
       .then(function(){ btn.disabled=false; if(window.turnstile) turnstile.reset(); });
