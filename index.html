@@ -131,7 +131,7 @@ a{color:#1F1E1C;text-decoration:none}a:hover{color:#B5432F}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: 0.2em; color: #B8B1A6">訊息（必填）<textarea name="訊息" rows="5" required style="min-height: 44px; box-sizing: border-box; padding: 8px 0; background: transparent; border: 0; border-bottom: 1px solid #6B665E; border-radius: 0; color: #F6F3EE; font: inherit; font-size: 16px; letter-spacing: 0.04em; outline-offset: 4px; resize: vertical; line-height: 1.8"></textarea></label>
 <input type="hidden" name="_subject" value="曦霆思塾網站：新留言">
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<div class="cf-turnstile" data-sitekey="0x4AAAAAAGu4WK36h08NnCPB" data-theme="dark" data-language="zh-tw"></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGu4WK36h08NnCPB" data-theme="dark" data-language="zh-tw" data-error-callback="xtTsError" data-expired-callback="xtTsExpired"></div>
 <p id="form-status" role="status" style="margin: 0; min-height: 1.5em; font-size: 14px; color: #E07A62"></p>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
 <button type="submit" style="min-height: 48px; padding: 0 40px; background: transparent; border: 1px solid #F6F3EE; color: #F6F3EE; letter-spacing: 0.3em; font: inherit; font-size: 14px; cursor: pointer">送出留言　→</button>
@@ -152,6 +152,8 @@ a{color:#1F1E1C;text-decoration:none}a:hover{color:#B5432F}
   var f=document.getElementById('contact-form'); if(!f) return;
   var st=document.getElementById('form-status'), btn=f.querySelector('button[type=submit]');
   function say(msg,ok){ st.textContent=msg; st.style.color=ok?'#A9C9A4':'#E07A62'; }
+  window.xtTsError=function(){ say('防機器人驗證暫時無法載入，請重新整理頁面；若仍無法送出，請直接寄信到 m9015003@gmail.com。'); };
+  window.xtTsExpired=function(){ say('驗證已過期，請稍候自動重新驗證後再送出。'); };
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var v=function(n){var el=f.elements[n];return el?el.value.trim():'';};
@@ -159,7 +161,7 @@ a{color:#1F1E1C;text-decoration:none}a:hover{color:#B5432F}
     if(!v('email')&&!v('電話')&&!v('LINE ID')){ say('請至少留下一種聯絡方式：Email、電話或 LINE ID。'); f.elements['email'].focus(); return; }
     if(v('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){ say('Email 格式好像不太對，請再確認一下。'); f.elements['email'].focus(); return; }
     var tk=f.querySelector('[name="cf-turnstile-response"]');
-    if(!tk||!tk.value){ say('請稍候，正在進行防機器人驗證……'); return; }
+    if(!tk||!tk.value){ say('防機器人驗證尚未完成，請稍候幾秒再按送出。'); return; }
     btn.disabled=true; say('送出中……',true);
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
       .then(function(r){ return r.json().then(function(d){return {ok:r.ok,d:d};}); })
